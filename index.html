@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Jar of Reasons</title>
+<meta name="claude:search" content="A tap-to-open glass jar full of folded paper hearts, each hiding a short note. Tap the jar and a heart flies out and opens into a handwritten note on lined paper; keep tapping until the jar is empty. Like a reasons-I-love-you jar or open-when notes, drawn in blush pink with a cork lid and a kraft paper tag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, with a wink
+   IDEA a glass jar of folded paper hearts, each one hiding a note
+   PICTURE the jar, large and centred; the hearts pile up inside and leave one at a time
+   COLOUR blush pink ground, deep berry ink, cherry accent, pastel papers; at night a berry-dark room
+   TYPE DM Serif Display for the title, Caveat for the notes, Nunito for the rest
+   LAYOUT one screen: title on top, jar filling the middle, count below; a note opens over the jar */
+:root{color-scheme:light dark;--bg:light-dark(#f7cfd6,#2a0f1d);--ink:light-dark(#3a0d1f,#fbe4ea);--soft:light-dark(#7d3b52,#d7a8b6);--acc:light-dark(#d4234a,#ff6f8e);--glow:light-dark(#ffeef1,#4d1a33);--g1:light-dark(rgba(255,255,255,.6),rgba(255,230,238,.17));--g2:light-dark(rgba(255,255,255,.14),rgba(255,230,238,.04));--edge:light-dark(rgba(255,255,255,.95),rgba(255,214,226,.55));--shade:light-dark(rgba(110,20,50,.2),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font:400 clamp(34px,7vw,48px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.for{font:700 clamp(25px,5vw,31px)/1.1 Caveat,cursive;color:var(--acc);margin:4px 0 0}
+</style>
+<main class="app">
+<header>
+<h1>Reasons I Love You</h1>
+<p class="for">for my love</p>
+</header>
+
+<style>
+.stage{position:relative;display:grid;place-items:center;padding:8px 0}
+.stage::before{content:"";position:absolute;width:min(86vw,64vh,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
+.jar{position:relative;width:100%;height:100%;max-width:520px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px}
+.jar:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.jar svg{display:block;width:100%;height:100%}
+.s1{stop-color:var(--g1)}
+.s2{stop-color:var(--g2)}
+#all{transform-box:fill-box;transform-origin:50% 100%}
+.wig #all{animation:wig .5s ease}
+@keyframes wig{20%{transform:rotate(-4deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-1.5deg)}}
+#cork{transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s ease}
+.open #cork{transform:translate(-12px,-34px) rotate(-16deg)}
+</style>
+<div class="stage">
+<button class="jar" id="jar" type="button" aria-label="Pull a note out of the jar">
+<svg viewBox="0 0 320 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" class="s1"/><stop offset=".45" class="s2"/><stop offset="1" class="s1"/></linearGradient>
+<linearGradient id="ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba76c"/><stop offset="1" stop-color="#a66f3d"/></linearGradient>
+</defs>
+<ellipse cx="160" cy="401" rx="120" ry="11" fill="var(--shade)"/>
+<g id="all">
+<path d="M100 92C100 110 52 114 52 142V348Q52 390 92 390H228Q268 390 268 348V142C268 114 220 110 220 92Z" fill="url(#gl)"/>
+<g id="hearts"></g>
+<path d="M100 92C100 110 52 114 52 142V348Q52 390 92 390H228Q268 390 268 348V142C268 114 220 110 220 92Z" fill="none" stroke="var(--edge)" stroke-width="4"/>
+<path d="M70 162Q63 250 70 334" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+<path d="M86 146Q81 158 82 170" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+<path d="M253 176Q258 250 253 322" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<g id="cork">
+<rect x="104" y="40" width="112" height="46" rx="9" fill="url(#ck)"/>
+<rect x="104" y="40" width="112" height="11" rx="5.5" fill="#ecc08a"/>
+<g id="specks" fill="#7d4a22" opacity=".45"></g>
+</g>
+<rect x="94" y="80" width="132" height="16" rx="6" fill="url(#gl)" stroke="var(--edge)" stroke-width="3"/>
+<path d="M97 100H223M97 105H223" stroke="#8a5a33" stroke-width="2.6"/>
+<path d="M222 103q20 6 26 27" fill="none" stroke="#8a5a33" stroke-width="2"/>
+<g transform="translate(248 128) rotate(12)">
+<rect x="-22" y="0" width="44" height="32" rx="4" fill="#dcb07a"/>
+<rect x="-22" y="0" width="44" height="32" rx="4" fill="none" stroke="#b88a52" stroke-width="1.2"/>
+<circle cx="0" cy="7" r="3" fill="var(--bg)"/>
+<path d="M0 27C-9 20-9 13-4.5 13C-2 13 0 15 0 16C0 15 2 13 4.5 13C9 13 9 20 0 27Z" fill="var(--acc)"/>
+</g>
+</g>
+</svg>
+</button>
+</div>
+
+<style>
+.cnt{font-weight:700;margin:0;font-size:17px}
+.hint{color:var(--soft);margin:2px 0 0;font-size:15px}
+</style>
+<footer>
+<p class="cnt" id="cnt"></p>
+<p class="hint" id="hint">Tap the jar to pull one out</p>
+</footer>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;display:none;place-items:center;padding:20px 16px;background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto;z-index:5}
+.ov.on{display:grid}
+.note{width:min(100%,420px);background-color:#fffaf2;color:#2b1420;border-radius:6px;padding:18px 22px 20px 54px;text-align:left;transform:rotate(-1.5deg);box-shadow:0 18px 40px var(--shade),0 2px 0 rgba(0,0,0,.06);background-image:linear-gradient(90deg,transparent 38px,#f3a3b4 38px 40px,transparent 40px);animation:unfold .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes unfold{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(-1.5deg);opacity:1}}
+.note header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:700;color:#a3324f}
+.num{color:#8a6b75;font-weight:400;white-space:nowrap}
+.txt{margin:10px 0 18px;min-height:114px;white-space:pre-line;overflow-wrap:anywhere;font:700 clamp(25px,6vw,29px)/38px Caveat,cursive;background-image:repeating-linear-gradient(180deg,transparent 0 37px,#d6e4f2 37px 38px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts button{min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer}
+.acts button:focus-visible{outline:3px solid #2b1420;outline-offset:2px}
+.b1{background:#d4234a;color:#fff;border:0}
+.b2{background:transparent;border:2px solid #e7b9c4;color:#6d2a40}
+.flyer{position:fixed;pointer-events:none;z-index:6}
+.flyer svg{display:block;width:100%;height:100%;overflow:visible}
+</style>
+<div class="ov" id="ov">
+<article class="note" role="dialog" aria-modal="true" aria-labelledby="nk">
+<header><span id="nk"></span><span class="num" id="nn"></span></header>
+<p class="txt" id="nt"></p>
+<div class="acts"><button class="b1" id="again" type="button">Another one</button><button class="b2" id="back" type="button">Back to the jar</button></div>
+</article>
+</div>
+
+<script>
+{
+/* ---- Fill these in ----
+   Each note is its text in quotes, followed by a comma.
+   The label counts up by itself (Reason 1, Reason 2...) in the order she opens them.
+   Apostrophes are fine; for a double quote inside a note write \" and for a line break write \n.
+   Add or remove notes freely; the jar adjusts to however many there are. */
+const ME = "Your love";
+const NOTES = [
+  "Your beautiful smile",
+  "Your thoughtfulness",
+  "Your selflessness",
+  "Your Eyes",
+  "The way I can't take my eyes off you",
+  "Dat Ass",
+  "Your Laugh",
+  "Your Sexy Body",
+  "Your Playfulness",
+  "Your Creativeness",
+  "Your kind heart",
+  "The way you always make me smile"
+];
+const LAST = `That's the whole jar, My babeah.\n I Love you,\n${ME}`;
+/* ----------------------- */
+
+const $ = id => document.getElementById(id);
+const jar = $('jar'), heartsG = $('hearts'), ov = $('ov'), again = $('again');
+const PAP = [["#ffd166","#c99a2e"],["#ff9fb2","#cf5f78"],["#b8a4ff","#7d66cf"],["#8fd8c2","#4c9e86"],["#ffb38a","#cf7448"],["#93cdf5","#4f8fbf"]];
+const N = NOTES.length, COLS = 4, ROWS = Math.ceil(N / COLS);
+const rowH = Math.min(34, 200 / Math.max(ROWS - 1, 1));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+const HEART = 'M0 18C-15 7-20-1-20-7C-20-14-14.5-18-9-18C-4.5-18-1.5-15.5 0-12C1.5-15.5 4.5-18 9-18C14.5-18 20-14 20-7C20-1 15 7 0 18Z';
+const HALF = 'M0-12C1.5-15.5 4.5-18 9-18C14.5-18 20-14 20-7C20-1 15 7 0 18Z';
+const heart = (p, a) => `<g transform="rotate(${a.toFixed(1)})"><path d="${HEART}" fill="${p[0]}" stroke="${p[1]}" stroke-width="2.4" stroke-linejoin="round"/><path d="${HALF}" fill="${p[1]}" opacity=".22"/><path d="M0-12V18" stroke="${p[1]}" stroke-width="1.2" opacity=".5"/><ellipse cx="-10" cy="-9" rx="4.5" ry="2.6" transform="rotate(-35 -10 -9)" fill="#fff" opacity=".55"/></g>`;
+
+const pos = NOTES.map((_, i) => {
+  const r = Math.floor(i / COLS), c = i % COLS, off = r % 2 ? 14 : 0;
+  return {x: 92 + off + c * 44 + (rnd() - .5) * 10, y: 350 - r * rowH + (rnd() - .5) * 8, a: (rnd() - .5) * 40, p: PAP[i % PAP.length]};
+});
+
+$('specks').innerHTML = [...Array(16)].map(() => `<circle cx="${(110 + rnd() * 100).toFixed(1)}" cy="${(55 + rnd() * 26).toFixed(1)}" r="${(0.8 + rnd() * 1.2).toFixed(1)}"/>`).join('');
+
+let rem = N, order = [], busy = false, fin = false;
+const shuffle = () => {
+  order = [...Array(N).keys()];
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+};
+const render = () => {
+  heartsG.innerHTML = pos.slice(0, rem).map(s => `<g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})">${heart(s.p, s.a)}</g>`).join('');
+  $('cnt').textContent = rem ? `${rem} note${rem === 1 ? '' : 's'} in the jar` : 'The jar is empty';
+  $('hint').textContent = rem ? 'Tap the jar to pull one out' : 'Tap it one more time';
+};
+
+const show = (kind, num, text, final) => {
+  fin = final;
+  $('nk').textContent = kind;
+  $('nn').textContent = num;
+  $('nt').textContent = text;
+  again.textContent = final ? 'Fill the jar back up' : rem ? 'Another one' : 'One last thing';
+  ov.classList.add('on');
+  again.focus();
+};
+const close = () => { ov.classList.remove('on'); jar.focus(); };
+
+const pull = () => {
+  if (busy) return;
+  if (!rem) { show('One more thing', '', LAST, true); return; }
+  busy = true;
+  const idx = N - rem, note = NOTES[order[idx]];
+  const s = pos[rem - 1], el = heartsG.lastElementChild;
+  const done = () => { jar.classList.remove('open'); busy = false; show(`Reason ${idx + 1}`, rem ? `${rem} left` : 'Last one', note, false); };
+  if (reduce || !el) { rem--; render(); done(); return; }
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const size = Math.max(r.width, r.height) * 1.5;
+  const fl = document.createElement('div');
+  fl.className = 'flyer';
+  fl.style.cssText = `left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px`;
+  fl.innerHTML = `<svg viewBox="-28 -28 56 56">${heart(s.p, s.a)}</svg>`;
+  document.body.appendChild(fl);
+  jar.classList.add('wig', 'open');
+  setTimeout(() => jar.classList.remove('wig'), 500);
+  rem--; render();
+  const c = $('cork').getBoundingClientRect();
+  const dx1 = c.left + c.width / 2 - cx, dy1 = c.top - 40 - cy;
+  const dx2 = innerWidth / 2 - cx, dy2 = innerHeight / 2 - cy;
+  const an = fl.animate([
+    {transform: 'translate(0,0) scale(1) rotate(0deg)'},
+    {transform: `translate(${dx1}px,${dy1}px) scale(1.4) rotate(170deg)`, offset: .5},
+    {transform: `translate(${dx2}px,${dy2}px) scale(3.2) rotate(360deg)`, opacity: 0}
+  ], {duration: 950, easing: 'ease-in-out'});
+  an.onfinish = () => { fl.remove(); done(); };
+};
+
+const reset = () => { rem = N; shuffle(); render(); };
+
+jar.addEventListener('click', pull);
+$('back').addEventListener('click', close);
+again.addEventListener('click', () => {
+  if (fin) { reset(); close(); return; }
+  close();
+  if (rem) setTimeout(pull, 250); else show('One more thing', '', LAST, true);
+});
+ov.addEventListener('click', e => { if (e.target === ov) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('on')) close(); });
+
+shuffle();
+render();
+}
+</script>
+</body>
+</html>
