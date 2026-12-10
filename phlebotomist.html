@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Are You a Phlebotomist</title>
-<meta name="claude:search" content="A one-screen pickup-line card: a cartoon syringe with a little dark blood sits under the question Are you a phlebotomist. Tap it and the plunger pulls back, the blood fills and turns bright red, hearts and O2 bubbles float up, and the punchline appears: Because you take my breath away (oxygenated blood). A cute medical pun valentine in white and scarlet.">
+<meta name="claude:search" content="A one-screen pickup-line card: a cartoon syringe with a little dark blood sits under the question Are you a phlebotomist. Tap it and the plunger pulls back, the blood fills and turns bright red, hearts and O2 bubbles float up, and the punchline appears: Because you take my breath away (oxygenated blood). A few seconds later it fades to a heart-shaped bandage and a have-a-good-day-at-work message. A cute medical pun valentine in white and scarlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -109,6 +109,32 @@ h1{font:700 clamp(36px,8vw,54px)/1.05 Fredoka,system-ui,sans-serif;letter-spacin
 </section>
 </main>
 
+<style>
+.bye{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:clamp(18px,4vh,34px);padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--bg);text-align:center;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.bye.on{opacity:1;visibility:visible}
+.band{width:min(62vw,40vh,300px);aspect-ratio:120/110;position:relative}
+.band::before{content:"";position:absolute;left:-12%;top:50%;width:124%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:var(--disc);z-index:-1}
+.band svg{display:block;width:100%;height:100%;overflow:visible}
+.bye.on .band svg{animation:stick .7s cubic-bezier(.2,1.5,.4,1) .25s both}
+@keyframes stick{from{transform:scale(1.5) rotate(-24deg);opacity:0}to{transform:scale(1) rotate(-10deg);opacity:1}}
+.band svg{transform:rotate(-10deg)}
+.bye h2{margin:0;font:700 clamp(36px,8vw,56px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;color:var(--acc);max-width:10em;text-wrap:balance}
+.bye.on h2{animation:rise .6s ease .55s both}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="bye" id="bye" aria-live="polite">
+<div class="band">
+<svg viewBox="-60 -55 120 110" aria-hidden="true">
+<path id="bandHeart" fill="#f3bba5" stroke="#d98d78" stroke-width="2.5" stroke-linejoin="round"/>
+<g id="holes" fill="#d98d78" opacity=".55"></g>
+<path id="bandPad" fill="#fde8de" stroke="#e7ad9b" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/>
+<ellipse cx="-30" cy="-30" rx="10" ry="5" transform="rotate(-35 -30 -30)" fill="#fff" opacity=".45"/>
+</svg>
+</div>
+<h2>Have a good day at work</h2>
+<button class="again" id="over" type="button">Start over</button>
+</section>
+
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -142,6 +168,17 @@ const burst = () => {
   }
 };
 
+/* How long the punchline stays up before switching to the last screen (milliseconds) */
+const LINGER = 3800;
+const bye = $('bye'), over = $('over');
+let timer = 0;
+
+const scale = (d, k) => d.replace(/-?\d+(\.\d+)?/g, n => (parseFloat(n) * k).toFixed(1));
+$('bandHeart').setAttribute('d', scale(HEART, 2.6));
+$('bandPad').setAttribute('d', scale(HEART, 1.15));
+$('holes').innerHTML = [[-40,-24],[-30,-37],[-41,-6],[-33,12],[-21,24],[0,36],[-14,-40]]
+  .flatMap(([x, y]) => [[x, y], [-x, y]]).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.3"/>`).join('');
+
 const ask = () => {
   if (busy || app.classList.contains('show')) return;
   busy = true;
@@ -151,10 +188,13 @@ const ask = () => {
     app.classList.add('show');
     busy = false;
     again.focus({preventScroll: true});
+    timer = setTimeout(() => { bye.classList.add('on'); over.focus({preventScroll: true}); }, LINGER);
   }, reduce ? 0 : 1150);
 };
 
 const reset = () => {
+  clearTimeout(timer);
+  bye.classList.remove('on');
   app.classList.remove('show');
   syr.classList.remove('drawn');
   syr.focus({preventScroll: true});
@@ -162,6 +202,7 @@ const reset = () => {
 
 syr.addEventListener('click', ask);
 again.addEventListener('click', reset);
+over.addEventListener('click', reset);
 }
 </script>
 </body>
