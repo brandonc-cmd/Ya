@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forever and Only</title>
+<meta name="claude:search" content="An animated love card of two swans on a lake at sunset. One swan floats on the still water, a second glides in, they lean together and bump heads so their curved necks form a glowing heart, little hearts float up, and the words You're my forever and only appear. A soft dusk scene with hills, pines, reeds and reflections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender and hushed, a quiet lake at dusk
+   IDEA two swans meeting on a still lake; their necks make the heart
+   PICTURE a full-screen sunset lake with hills, pines and reeds; the swans meet in the middle and their reflection mirrors them
+   COLOUR one dusk palette in both themes: violet sky warming to peach, rose-gold water, white swans, pink heart glow
+   TYPE Great Vibes for the line, DM Sans for the button
+   LAYOUT the scene fills the screen with the swans centred; the words sit in the sky above them, the button on the water */
+:root{color-scheme:dark;--ink:#fffaf6;--plum:#3a2c5c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#5b5a9e;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.rip{fill:none;stroke:#fff;stroke-width:1.2;transform-box:fill-box;transform-origin:50% 50%;animation:rip 3.6s ease-out infinite;opacity:0}
+.rip:nth-of-type(2){animation-delay:1.2s}.rip:nth-of-type(3){animation-delay:2.4s}
+@keyframes rip{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.35);opacity:0}}
+.shim{animation:shim 3s ease-in-out infinite}
+@keyframes shim{50%{opacity:.25}}
+.twinkle{animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+</style>
+<svg id="scene" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="350"><stop offset="0" stop-color="#4f4f95"/><stop offset=".45" stop-color="#9a7cb8"/><stop offset=".75" stop-color="#e59bb0"/><stop offset="1" stop-color="#ffc79c"/></linearGradient>
+<linearGradient id="water" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="720"><stop offset="0" stop-color="#f2b2a6"/><stop offset=".3" stop-color="#b98aac"/><stop offset=".65" stop-color="#6c5d98"/><stop offset="1" stop-color="#3b3870"/></linearGradient>
+<radialGradient id="sunGlow"><stop offset="0" stop-color="#fff0d8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd7b0" stop-opacity=".45"/><stop offset="1" stop-color="#ffc79c" stop-opacity="0"/></radialGradient>
+<linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f6f0f4"/><stop offset="1" stop-color="#e3d6e2"/></linearGradient>
+<linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#e8dce8"/></linearGradient>
+<radialGradient id="heartG" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".55" stop-color="#ff9dbc"/><stop offset="1" stop-color="#ff6f9e"/></radialGradient>
+<linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="reflMask" maskUnits="userSpaceOnUse" x="-2000" y="350" width="4400" height="400"><rect x="-2000" y="350" width="4400" height="260" fill="url(#fadeDown)"/></mask>
+
+<g id="swan">
+<ellipse class="rip" cx="-8" cy="1" rx="80" ry="7"/>
+<ellipse class="rip" cx="-8" cy="1" rx="80" ry="7"/>
+<ellipse class="rip" cx="-8" cy="1" rx="80" ry="7"/>
+<path id="neck" fill="none" stroke="#fffaf6" stroke-width="12.5" stroke-linecap="round"/>
+<path id="neckShade" fill="none" stroke="#e7dbe7" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M-84-38L-78-28C-72-20-64-9-50-3C-30 4 20 4 36-2C48-6 55-16 51-26C47-36 35-40 24-38L-10-36C-36-34-60-30-84-38Z" fill="url(#bodyG)"/>
+<path d="M-62-31C-46-53 2-55 27-37C7-26-30-22-62-31Z" fill="url(#wingG)" stroke="#e2d4e2" stroke-width="1"/>
+<path d="M-40-36C-26-44-4-45 12-38M-48-32C-32-38-12-38 4-33" fill="none" stroke="#dccbdc" stroke-width="1.1" stroke-linecap="round"/>
+<g id="head">
+<ellipse cx="0" cy="0" rx="9.5" ry="8" fill="#fffaf6"/>
+<path d="M4-5Q9-5 9.5 0Q9 5 4 5Z" fill="#2b2338"/>
+<path d="M8.5-4.2L22-1.6Q25.5 0 22 1.6L8.5 4.2Z" fill="#f2873a"/>
+<path d="M8.5 0.4L23.5 0" stroke="#c9642a" stroke-width=".8"/>
+<circle cx="2" cy="-3" r="1.5" fill="#2b2338"/>
+</g>
+</g>
+</defs>
+
+<rect x="-2000" y="-1600" width="4400" height="1951" fill="url(#sky)"/>
+<g id="stars" fill="#fff"></g>
+<circle cx="200" cy="318" r="150" fill="url(#sunGlow)"/>
+<circle cx="200" cy="318" r="44" fill="#fff0da"/>
+<path d="M-2000 318C-1400 300-900 290-500 302C-300 280-160 292-40 286C40 276 120 300 200 306C300 296 360 276 450 288C560 300 700 282 900 296C1300 310 1800 300 2400 312V352H-2000Z" fill="#a185b3"/>
+<path d="M-2000 336C-1000 326-500 318-200 330C-90 314 10 322 90 334C170 340 260 340 320 330C420 316 520 326 640 334C1000 344 1700 332 2400 336V352H-2000Z" fill="#7d679c"/>
+<g id="pines" fill="#4f416f"></g>
+<rect x="-2000" y="350" width="4400" height="1300" fill="url(#water)"/>
+<rect x="-2000" y="349.2" width="4400" height="1.6" fill="#ffe4cf" opacity=".7"/>
+<g id="glints" fill="#fff4e6"></g>
+<g id="refl" mask="url(#reflMask)" opacity=".45"><use href="#pair" transform="translate(0 702) scale(1 -1)"/></g>
+
+<g id="pair">
+<path id="glow" fill="url(#heartG)" opacity="0"/>
+<g id="s1"><use href="#swan"/></g>
+<g id="s2"><use href="#swan"/></g>
+</g>
+<g id="floaters"></g>
+<g id="reeds"></g>
+</svg>
+
+<style>
+.line{position:fixed;left:0;right:0;top:max(9vh,calc(env(safe-area-inset-top) + 36px));margin:0 auto;padding:0 18px;max-width:11em;text-align:center;font:400 clamp(46px,11.5vw,84px)/1.05 "Great Vibes",cursive;color:var(--ink);text-shadow:0 2px 18px rgba(58,44,92,.55),0 0 2px rgba(58,44,92,.4);text-wrap:balance;opacity:0;filter:blur(6px);transform:translateY(10px);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease;pointer-events:none}
+.line.on{opacity:1;filter:none;transform:none}
+.again{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));transform:translateX(-50%);min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(255,250,246,.6);background:rgba(58,44,92,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.again.on{opacity:1;visibility:visible}
+.again:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<h1 class="line" id="line">You're my forever and only</h1>
+<button class="again" id="again" type="button">Watch again</button>
+
+<script>
+{
+/* ---- Easy to change ---- */
+const SWIM_TIME = 5200;   /* how long the second swan takes to swim over, in ms */
+/* ------------------------ */
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('scene'), line = $('line'), again = $('again');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEART = 'M0 18C-15 7-20-1-20-7C-20-14-14.5-18-9-18C-4.5-18-1.5-15.5 0-12C1.5-15.5 4.5-18 9-18C14.5-18 20-14 20-7C20-1 15 7 0 18Z';
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* ---------- scenery ---------- */
+$('stars').innerHTML = [...Array(26)].map(() => `<circle class="twinkle" cx="${(-300 + rnd() * 1000).toFixed(0)}" cy="${(-150 + rnd() * 260).toFixed(0)}" r="${(.6 + rnd() * 1.1).toFixed(1)}" opacity="${(.35 + rnd() * .5).toFixed(2)}" style="animation-delay:${(rnd() * 3).toFixed(1)}s"/>`).join('');
+const pine = (x, base, h) => { const w = h * .36; return `<path d="M${x} ${base - h}L${x + w * .55} ${base - h * .55}H${x + w * .3}L${x + w * .8} ${base - h * .2}H${x + w * .45}L${x + w} ${base}H${x - w}L${x - w * .45} ${base - h * .2}H${x - w * .8}L${x - w * .3} ${base - h * .55}H${x - w * .55}Z"/>`; };
+let pines = '';
+for (let x = -600; x < 68; x += 9 + rnd() * 14) pines += pine(x, 348 - rnd() * 6, 16 + rnd() * 16);
+for (let x = 334; x < 1000; x += 9 + rnd() * 14) pines += pine(x, 348 - rnd() * 6, 16 + rnd() * 16);
+$('pines').innerHTML = pines;
+$('glints').innerHTML = [...Array(16)].map((_, i) => { const y = 356 + i * 7 + rnd() * 3, w = Math.max(6, 46 - i * 2.4) * (.6 + rnd() * .6); return `<rect class="shim" x="${(200 - w / 2 + (rnd() - .5) * 16).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="1.6" rx=".8" opacity="${(.75 - i * .04).toFixed(2)}" style="animation-delay:${(rnd() * 3).toFixed(1)}s"/>`; }).join('');
+const reed = (x, h, lean, cat) => `<path d="M${x} 640Q${x + lean * .4} ${640 - h * .6} ${x + lean} ${640 - h}" stroke="#2f2650" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + (cat ? `<rect x="${x + lean - 2.6}" y="${640 - h - 4}" width="5.2" height="17" rx="2.6" fill="#3b2a40" transform="rotate(${(lean * .5).toFixed(1)} ${x + lean} ${640 - h + 4})"/>` : `<path d="M${x} 640Q${x - lean} ${640 - h * .5} ${x - lean * 1.6} ${640 - h * .78}" stroke="#2f2650" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+let reeds = '';
+for (let i = 0; i < 14; i++) reeds += reed(-60 + i * 9 + rnd() * 6, 150 + rnd() * 90, (rnd() - .3) * 26, i % 3 === 0);
+for (let i = 0; i < 14; i++) reeds += reed(352 + i * 9 + rnd() * 6, 150 + rnd() * 90, (rnd() - .7) * 26, i % 3 === 1);
+$('reeds').innerHTML = reeds;
+$('glow').setAttribute('d', HEART);
+
+/* ---------- camera: keep the swans centred on any screen ---------- */
+const FOCUS = [48, 70, 304, 400];
+let rightEdge = 560;
+const fit = () => {
+  const [x, y, w, h] = FOCUS, A = innerWidth / innerHeight;
+  let bw = w * 1.08, bh = h * 1.08;
+  if (bw / bh > A) bh = bw / A; else bw = bh * A;
+  rightEdge = x + w / 2 + bw / 2;
+  svg.setAttribute('viewBox', `${(x + w / 2 - bw / 2).toFixed(1)} ${(y + h / 2 - bh / 2).toFixed(1)} ${bw.toFixed(1)} ${bh.toFixed(1)}`);
+};
+fit();
+addEventListener('resize', fit);
+
+/* ---------- swan pose ---------- */
+const POSE_A = {c1: [58, -56], c2: [12, -92], h: [38, -114], a: 18};
+const POSE_B = {c1: [-28, -62], c2: [-4, -144], h: [40.5, -106], a: 84};
+const lerp = (a, b, t) => a + (b - a) * t;
+const neck = $('neck'), shade = $('neckShade'), head = $('head');
+const pose = p => {
+  const c1 = [lerp(POSE_A.c1[0], POSE_B.c1[0], p), lerp(POSE_A.c1[1], POSE_B.c1[1], p)];
+  const c2 = [lerp(POSE_A.c2[0], POSE_B.c2[0], p), lerp(POSE_A.c2[1], POSE_B.c2[1], p)];
+  const h = [lerp(POSE_A.h[0], POSE_B.h[0], p), lerp(POSE_A.h[1], POSE_B.h[1], p)];
+  const d = `M34 -28C${c1[0].toFixed(2)} ${c1[1].toFixed(2)} ${c2[0].toFixed(2)} ${c2[1].toFixed(2)} ${h[0].toFixed(2)} ${h[1].toFixed(2)}`;
+  neck.setAttribute('d', d);
+  shade.setAttribute('d', `M36 -24C${(c1[0] + 4).toFixed(2)} ${(c1[1] + 2).toFixed(2)} ${(c2[0] + 4).toFixed(2)} ${(c2[1] + 3).toFixed(2)} ${(h[0] + 1).toFixed(2)} ${(h[1] + 6).toFixed(2)}`);
+  head.setAttribute('transform', `translate(${h[0].toFixed(2)} ${h[1].toFixed(2)}) rotate(${lerp(POSE_A.a, POSE_B.a, p).toFixed(2)})`);
+};
+
+/* ---------- timeline ---------- */
+const s1 = $('s1'), s2 = $('s2'), glow = $('glow'), floaters = $('floaters');
+const T = {swim: 400, lean: 400 + SWIM_TIME + 300, leanDur: 1500, bump: 0, heart: 0, text: 0, btn: 0};
+T.bump = T.lean + T.leanDur; T.heart = T.bump + 650; T.text = T.heart + 1100; T.btn = T.text + 1800;
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const easeOut = t => 1 - (1 - t) ** 3;
+const clamp01 = t => Math.max(0, Math.min(1, t));
+const FL = [...Array(9)].map((_, i) => ({delay: i * 260, dx: (rnd() - .5) * 120, size: .28 + rnd() * .3, rise: 120 + rnd() * 90, spin: (rnd() - .5) * 40}));
+floaters.innerHTML = FL.map(() => `<path d="${HEART}" fill="#ff8fb3" opacity="0"/>`).join('');
+const flEls = [...floaters.children];
+
+let t0 = 0, raf = 0;
+const render = now => {
+  const t = reduce ? T.btn + 4000 : now - t0;
+  const bob1 = Math.sin(now / 700) * 1.3, bob2 = Math.sin(now / 760 + 1.7) * 1.3;
+  const sw = (k => 1 - (1 - k) ** 2)(clamp01((t - T.swim) / SWIM_TIME));
+  const lp = easeIO(clamp01((t - T.lean) / T.leanDur));
+  const bt = clamp01((t - T.bump) / 650);
+  const recoil = bt > 0 && bt < 1 ? Math.sin(bt * Math.PI) * 3.2 * (1 - bt * .4) : 0;
+  const x1 = lerp(128, 150, sw) - recoil, x2 = lerp(rightEdge + 95, 250, sw) + recoil;
+  pose(lp);
+  s1.setAttribute('transform', `translate(${x1.toFixed(2)} ${(350 + bob1 * (1 - lp * .7)).toFixed(2)})`);
+  s2.setAttribute('transform', `translate(${x2.toFixed(2)} ${(350 + bob2 * (1 - lp * .7)).toFixed(2)}) scale(-1 1)`);
+  const hp = clamp01((t - T.heart) / 900);
+  const pulse = hp >= 1 ? 1 + Math.sin((t - T.heart) / 420) * .03 : 1;
+  glow.setAttribute('opacity', (hp * .78).toFixed(3));
+  glow.setAttribute('transform', `translate(200 287) scale(${((2.05 + easeOut(hp) * .35) * pulse).toFixed(3)})`);
+  FL.forEach((f, i) => {
+    const k = clamp01((t - T.heart - f.delay) / 2600), el = flEls[i];
+    if (k <= 0 || k >= 1) { el.setAttribute('opacity', 0); return; }
+    const y = 232 - easeOut(k) * f.rise, x = 200 + f.dx * easeOut(k);
+    el.setAttribute('opacity', (k < .2 ? k / .2 : 1 - (k - .2) / .8).toFixed(3));
+    el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(f.spin * k).toFixed(1)}) scale(${f.size.toFixed(2)})`);
+  });
+  line.classList.toggle('on', t >= T.text);
+  again.classList.toggle('on', t >= T.btn);
+  raf = requestAnimationFrame(render);
+};
+const start = () => { cancelAnimationFrame(raf); line.classList.remove('on'); again.classList.remove('on'); t0 = performance.now(); raf = requestAnimationFrame(render); };
+again.addEventListener('click', start);
+start();
+}
+</script>
+</body>
+</html>
